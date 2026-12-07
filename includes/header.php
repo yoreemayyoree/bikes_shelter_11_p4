@@ -23,19 +23,19 @@
             </small>
             <hr class="border-secondary">
             <?php $page = basename($_SERVER['PHP_SELF']); ?>
-            <a href="dashboard.php" class="<?= $page=='dashboard.php'?'active':'' ?>">1. Dashboard</a>
+            <a href="dashboard.php" class="<?= $page=='dashboard.php'?'active':'' ?>">Dashboard</a>
             <?php if (isPetugas()): ?>
-                <a href="peminjam.php" class="<?= $page=='peminjam.php'?'active':'' ?>">2. Data Peminjam</a>
+                <a href="peminjam.php" class="<?= $page=='peminjam.php'?'active':'' ?>">Data Peminjam</a>
             <?php endif; ?>
-            <a href="sepeda.php" class="<?= $page=='sepeda.php'?'active':'' ?>">3. Data Sepeda</a>
-            <a href="antrean.php" class="<?= $page=='antrean.php'?'active':'' ?>">4. Antrean Sepeda</a>
-            <a href="peminjaman.php" class="<?= $page=='peminjaman.php'?'active':'' ?>">5-7. Peminjaman</a>
-            <a href="perpanjangan.php" class="<?= $page=='perpanjangan.php'?'active':'' ?>">8. Perpanjangan</a>
-            <a href="pengembalian.php" class="<?= $page=='pengembalian.php'?'active':'' ?>">9. Pengembalian</a>
+            <a href="sepeda.php" class="<?= $page=='sepeda.php'?'active':'' ?>">Data Sepeda</a>
+            <a href="antrean.php" class="<?= $page=='antrean.php'?'active':'' ?>">Antrean Sepeda</a>
+            <a href="peminjaman.php" class="<?= $page=='peminjaman.php'?'active':'' ?>">Peminjaman</a>
+            <a href="perpanjangan.php" class="<?= $page=='perpanjangan.php'?'active':'' ?>">Perpanjangan</a>
+            <a href="pengembalian.php" class="<?= $page=='pengembalian.php'?'active':'' ?>">Pengembalian</a>
             <?php if (isPetugas()): ?>
-                <a href="maintenance.php" class="<?= $page=='maintenance.php'?'active':'' ?>">10. Maintenance</a>
+                <a href="maintenance.php" class="<?= $page=='maintenance.php'?'active':'' ?>">Maintenance</a>
             <?php endif; ?>
-            <a href="pencarian.php" class="<?= $page=='pencarian.php'?'active':'' ?>">11. Pencarian Data</a>
+            <a href="pencarian.php" class="<?= $page=='pencarian.php'?'active':'' ?>">Pencarian Data</a>
             <hr class="border-secondary">
             <a href="logout.php" class="text-danger fw-bold">Keluar (Logout)</a>
         </nav>
