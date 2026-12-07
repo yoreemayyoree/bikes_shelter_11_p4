@@ -34,6 +34,7 @@
             <a href="pengembalian.php" class="<?= $page=='pengembalian.php'?'active':'' ?>">Pengembalian</a>
             <?php if (isPetugas()): ?>
                 <a href="maintenance.php" class="<?= $page=='maintenance.php'?'active':'' ?>">Maintenance</a>
+                 <a href="admin.php" class="<?= $page=='admin.php'?'active':'' ?>">Tambah Admin</a>
             <?php endif; ?>
             <a href="pencarian.php" class="<?= $page=='pencarian.php'?'active':'' ?>">Pencarian Data</a>
             <hr class="border-secondary">
