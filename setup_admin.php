@@ -97,6 +97,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
                 <button class="btn btn-primary w-100">Buat Akun</button>
             </form>
+            <p class="text-center mt-3">
+    <a href="logout.php">Kembali ke Halaman Login</a>
+</p>
         </div>
     </div>
 </div>
