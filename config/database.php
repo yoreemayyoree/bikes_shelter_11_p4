@@ -1,9 +1,9 @@
 <?php
 $host = "localhost";
 $port = "5432";
-$dbname = "bikes_shelter";
+$dbname = "postgres";
 $user = "postgres";
-$password = "makansiang"; 
+$password = "Delapan77@"; 
 
 try {
     $dsn = "pgsql:host=$host;port=$port;dbname=$dbname";
@@ -11,8 +11,7 @@ try {
         PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
         PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC
     ]);
-    // Set default schema ke shelter
-    $pdo->exec("SET search_path TO shelter, public");
+    $pdo->exec("SET search_path TO  public");
 } catch (PDOException $e) {
     die("Koneksi Database Gagal: " . $e->getMessage());
 }
