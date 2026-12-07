@@ -15,11 +15,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isPetugas()) {
 
             if ($jenis === 'Harian') {
                 $id_harian = generateId($pdo, 'peminjaman_harian', 'id_peminjaman_harian', 'HRN');
-                $jam = $_POST['batas_jam'] ?: '17:00:00';
+                $jam = '16:00:00';
                 $pdo->prepare("INSERT INTO peminjaman_harian VALUES (?, ?, ?)")->execute([$id_harian, $id_pinjam, $jam]);
             } else {
                 $id_jp = generateId($pdo, 'peminjaman_jangka_panjang', 'id_peminjaman_jangka_panjang', 'PJP');
-                $tempo = $_POST['tgl_jatuh_tempo'];
+                $tempo = $pdo->query("SELECT (CURRENT_DATE + INTERVAL '1 month')::date")->fetchColumn();
                 $pdo->prepare("INSERT INTO peminjaman_jangka_panjang VALUES (?, ?, ?)")->execute([$id_jp, $id_pinjam, $tempo]);
             }
 
@@ -33,14 +33,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isPetugas()) {
     } elseif ($aksi === 'update_detail') {
         $pdo->prepare("UPDATE peminjaman SET status_peminjaman = ? WHERE id_peminjaman = ?")
             ->execute([$_POST['status_peminjaman'], $_POST['id_peminjaman']]);
-        if (!empty($_POST['batas_jam'])) {
-            $pdo->prepare("UPDATE peminjaman_harian SET batas_jam_kembali = ? WHERE id_peminjaman = ?")
-                ->execute([$_POST['batas_jam'], $_POST['id_peminjaman']]);
-        }
-        if (!empty($_POST['tgl_jatuh_tempo'])) {
-            $pdo->prepare("UPDATE peminjaman_jangka_panjang SET tgl_jatuh_tempo = ? WHERE id_peminjaman = ?")
-                ->execute([$_POST['tgl_jatuh_tempo'], $_POST['id_peminjaman']]);
-        }
     } elseif ($aksi === 'hapus') {
         try {
             $pdo->beginTransaction();
@@ -57,6 +49,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isPetugas()) {
         }
     }
 }
+
+// Tandai otomatis transaksi aktif yang sudah melewati batas pengembalian.
+$pdo->exec("UPDATE peminjaman pm SET status_peminjaman = 'Terlambat'
+    WHERE pm.status_peminjaman = 'Aktif' AND (
+        (pm.jenis_peminjaman = 'Harian' AND EXISTS (
+            SELECT 1 FROM peminjaman_harian ph
+            WHERE ph.id_peminjaman = pm.id_peminjaman
+              AND (pm.tgl_pinjam < CURRENT_DATE OR (pm.tgl_pinjam = CURRENT_DATE AND LOCALTIME > ph.batas_jam_kembali))
+        )) OR
+        (pm.jenis_peminjaman = 'Jangka Panjang' AND EXISTS (
+            SELECT 1 FROM peminjaman_jangka_panjang pjp
+            WHERE pjp.id_peminjaman = pm.id_peminjaman AND pjp.tgl_jatuh_tempo < CURRENT_DATE
+        ))
+    )");
 
 $sql = "SELECT pm.*, p.nama_peminjam, s.id_sepeda, ph.batas_jam_kembali, pjp.id_peminjaman_jangka_panjang, pjp.tgl_jatuh_tempo
         FROM peminjaman pm
@@ -108,26 +114,15 @@ $peminjamList = $pdo->query("SELECT * FROM peminjam")->fetchAll();
                 <option value="Jangka Panjang">Jangka Panjang</option>
             </select>
         </div>
-        <div class="col-md-3" id="boxHarian">
-            <label class="small">Batas Jam Kembali</label>
-            <input type="time" name="batas_jam" value="17:00" class="form-control">
-        </div>
-        <div class="col-md-3 d-none" id="boxJP">
-            <label class="small">Tgl Jatuh Tempo</label>
-            <input type="date" name="tgl_jatuh_tempo" class="form-control">
+        <div class="col-md-3">
+            <div class="alert alert-info mb-0 small">Harian: pukul 16.00. Jangka panjang: maksimal 1 bulan.</div>
         </div>
         <div class="col-md-2 d-flex align-items-end">
             <button type="submit" class="btn btn-primary w-100">Buat Peminjaman</button>
         </div>
     </form>
 </div>
-<script>
-function toggleJenis() {
-    const val = document.getElementById('jenisSelect').value;
-    document.getElementById('boxHarian').classList.toggle('d-none', val !== 'Harian');
-    document.getElementById('boxJP').classList.toggle('d-none', val === 'Harian');
-}
-</script>
+
 <?php endif; ?>
 
 <table class="table table-bordered bg-white">
@@ -147,9 +142,9 @@ function toggleJenis() {
                 <td><?= $r['tgl_pinjam'] ?></td>
                 <td>
                     <?php if ($r['jenis_peminjaman'] === 'Harian'): ?>
-                        Jam: <?= isPetugas() ? "<input type='time' name='batas_jam' value='{$r['batas_jam_kembali']}' class='form-control form-control-sm d-inline w-auto'>" : $r['batas_jam_kembali'] ?>
+                        Jam: <?= htmlspecialchars(substr((string)$r['batas_jam_kembali'], 0, 5)) ?>
                     <?php else: ?>
-                        Tempo: <?= isPetugas() ? "<input type='date' name='tgl_jatuh_tempo' value='{$r['tgl_jatuh_tempo']}' class='form-control form-control-sm d-inline w-auto'>" : $r['tgl_jatuh_tempo'] ?>
+                        Tempo: <?= htmlspecialchars((string)$r['tgl_jatuh_tempo']) ?>
                     <?php endif; ?>
                 </td>
                 <td>
