@@ -8,9 +8,9 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
         body { background-color: #f4f6f9; }
-        .sidebar { min-height: 100vh; background-color: #1e293b; color: white; }
-        .sidebar a { color: #cbd5e1; text-decoration: none; display: block; padding: 10px 15px; border-radius: 6px; margin-bottom: 4px; }
-        .sidebar a:hover, .sidebar a.active { background-color: #0ea5e9; color: white; }
+        .sidebar { min-height: 100vh; background-color: #253C8E; color: white; }
+        .sidebar a { color: #cbd5e1; text-decoration: none; display: block; padding: 10px 15px; border-radius: 6px; margin-bottom: 4px; transition: all 0.2s ease; }
+        .sidebar a:hover, .sidebar a.active { background-color: #1e293b; color: white; }
     </style>
 </head>
 <body>
