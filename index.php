@@ -47,6 +47,58 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <title>Login - Bikes Shelter</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #f3f5fb 0%, #e5eaf7 100%);
+            color: #1e293b;
+        }
+        .card {
+            border: none;
+            border-top: 5px solid #f4d118;
+            border-radius: 14px;
+            background-color: #ffffff;
+        }
+        .login-title {
+            color: #203289;
+            font-weight: 700;
+        }
+        .btn-ipb {
+            background-color: #203289;
+            border-color: #203289;
+            color: #ffffff;
+            font-weight: 600;
+        }
+        .btn-ipb:hover {
+            background-color: #162364;
+            border-color: #162364;
+            color: #f4d118;
+        }
+        .form-control:focus {
+            border-color: #203289;
+            box-shadow: 0 0 0 0.2rem rgba(32, 50, 137, 0.18);
+        }
+        a {
+            color: #203289;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+            color: #162364;
+        }
+        .btn-masuk {
+        background-color: #203289 !important;
+        border-color: #203289 !important;
+        color: #ffffff !important;
+        font-weight: 600;
+        }
+        .btn-masuk:hover {
+            background-color: #162364 !important;
+            border-color: #162364 !important;
+            color: #ffffff !important;
+        }
+</style>
 </head>
 <body class="bg-light d-flex align-items-center" style="height: 100vh;">
 <div class="container">
